@@ -1,0 +1,47 @@
+services:
+
+  ansible-master:
+    build:
+      context: ./docker/master
+    container_name: ansible-master
+    hostname: ansible-master
+    tty: true
+    stdin_open: true
+    networks:
+      - ansible-network
+    volumes:
+      - ./ansible:/ansible
+
+  worker01:
+    build:
+      context: ./docker/worker
+    container_name: worker01
+    hostname: worker01
+    tty: true
+    stdin_open: true
+    networks:
+      - ansible-network
+
+  worker02:
+    build:
+      context: ./docker/worker
+    container_name: worker02
+    hostname: worker02
+    tty: true
+    stdin_open: true
+    networks:
+      - ansible-network
+
+  worker03:
+    build:
+      context: ./docker/worker
+    container_name: worker03
+    hostname: worker03
+    tty: true
+    stdin_open: true
+    networks:
+      - ansible-network
+
+networks:
+  ansible-network:
+    driver: bridge
